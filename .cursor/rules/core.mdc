@@ -17,6 +17,7 @@ alwaysApply: true
 - After UI/routing changes: run `npm run lint` and `npm run build` when the change is non-trivial.
 - **Do not commit `dist/`** or other build artifacts unless the user explicitly asks.
 - **Ticket workflow:** pointer pipeline `IMPLEMENT → BUGBOT → TESTS → ARCHITECT → DEPLOY` until human sign-off — `.cursor/rules/ticket-lifecycle-loop.mdc`. Any code fix rewinds to **BUGBOT**.
+- **Docs-only PRs:** text-only changes may skip the TESTS gate per the **docs-only** rule in `.cursor/rules/ticket-lifecycle-loop.mdc`; if unsure, run the tests.
 
 ## Model strategy (ticket work)
 

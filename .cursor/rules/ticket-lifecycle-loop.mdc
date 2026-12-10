@@ -17,9 +17,15 @@ IMPLEMENT → BUGBOT → TESTS → ARCHITECT → DEPLOY
 |-------|----------------|--------------|
 | **IMPLEMENT** | Ship code/docs for AC, review feedback, or CI fixes | Chunk ready for review → **BUGBOT** |
 | **BUGBOT** | Separate `bugbot` Task (`review-bugbot`) — never self-review as Bugbot | **Clean** on current diff → **TESTS** |
-| **TESTS** | `npm run lint`; `npm run build` for touched routes/components | **Pass** → **ARCHITECT** |
+| **TESTS** | Full gate: `npm test`, `npm run lint`; `npm run build` for touched routes/components — see **docs-only** skip below | **Pass** (or eligible **docs-only** skip) → **ARCHITECT** |
 | **ARCHITECT** | Separate Architect Task — site content, layering, merge-ready (`.cursor/rules/throwbacks-architect.mdc`) | **Merge-ready** → **DEPLOY** |
 | **DEPLOY** | Validate, push, PR with `Closes #N`; watch checks; **after human merge:** verify issue `#N` CLOSED, delete local ticket branch | Human merge/sign-off + **issue closed** + local cleanup → **exit** |
+
+## TESTS — docs-only skip
+
+A PR that changes **only** documentation/text files (`*.md`, `docs/**`, tutorials, `README.md`) may skip the full test gate (`npm test`, `npm run lint`, `npm run build`), because it is only text. **`main` still runs the full suite after merge.**
+
+If unsure whether a change is text-only (e.g. `.mdc` rules that affect behavior, config, code, package files, tests), **run the tests.**
 
 ## Separate agents / models (mandatory)
 
