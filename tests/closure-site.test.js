@@ -6,6 +6,7 @@ const test = require("node:test");
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const {
   CLOSURE_HEADLINE,
+  FACEBOOK_ANNOUNCEMENT_POSTS,
   FACEBOOK_STORY_FBID,
   FACEBOOK_POST_EMBED_SRC,
 } = require("../lib/closure-announcement.js");
@@ -19,6 +20,12 @@ test("closure constants include the new Facebook announcement post", () => {
   assert.equal(FACEBOOK_STORY_FBID, "pfbid0DEsv1iZjYEHUKTGHEdHDoffKzPqGC9EzaXnjNXTStz59feWctvbrwv4nzgmRSHeTl");
   assert.match(FACEBOOK_POST_EMBED_SRC, /facebook\.com\/plugins\/post\.php/);
   assert.match(FACEBOOK_POST_EMBED_SRC, /pfbid0DEsv1iZjYEHUKTGHEdHDoffKzPqGC9EzaXnjNXTStz59feWctvbrwv4nzgmRSHeTl/);
+  assert.equal(FACEBOOK_ANNOUNCEMENT_POSTS.length, 2);
+  assert.match(
+    FACEBOOK_ANNOUNCEMENT_POSTS[1].embedSrc,
+    /pfbid02ueXU6Wdy5TRmkLYoyceDG2qiwPHCmg3KcV4GfJJ9rH49Yk99JYRcSkPnw6KFHXSVl/,
+  );
+  assert.equal(FACEBOOK_ANNOUNCEMENT_POSTS[1].embedHeight, 451);
 });
 
 test("contact email and party forms are removed from the app", () => {

@@ -3,7 +3,7 @@ import {
   CLOSURE_CTA,
   CLOSURE_HEADLINE,
   CLOSURE_LEAD,
-  FACEBOOK_PERMALINK,
+  FACEBOOK_ANNOUNCEMENT_POSTS,
 } from "@/lib/closure-announcement.js"
 import FacebookAnnouncementEmbed from "@/app/components/FacebookAnnouncementEmbed"
 
@@ -23,16 +23,20 @@ export default function ClosureAnnouncement({
       )}
       <p className="text-lg text-muted-foreground leading-relaxed">{CLOSURE_LEAD}</p>
       <p className="text-muted-foreground">{CLOSURE_CTA}</p>
-      <div className="rounded-lg border border-primary/40 bg-primary/5 px-6 py-6 space-y-4">
-        <FacebookAnnouncementEmbed />
-        <a
-          href={FACEBOOK_PERMALINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-primary font-semibold underline hover:no-underline"
-        >
-          Open announcement on Facebook
-        </a>
+      <div className="rounded-lg border border-primary/40 bg-primary/5 px-6 py-6 space-y-8">
+        {FACEBOOK_ANNOUNCEMENT_POSTS.map((post) => (
+          <div key={post.storyFbid} className="space-y-4">
+            <FacebookAnnouncementEmbed embedSrc={post.embedSrc} height={post.embedHeight} />
+            <a
+              href={post.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-primary font-semibold underline hover:no-underline"
+            >
+              Open announcement on Facebook
+            </a>
+          </div>
+        ))}
       </div>
       <p className="text-sm text-muted-foreground">
         Follow{" "}
