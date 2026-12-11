@@ -6,14 +6,14 @@ import type { Metadata } from "next"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import LocationClosingBanner from "./components/LocationClosingBanner"
-import { BackgroundDebug } from './components/BackgroundDebug'
+import { BackgroundDebug } from "./components/BackgroundDebug"
+import { CLOSURE_HEADLINE } from "@/lib/closure-announcement.js"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Throwbacks Arcade - Step Back in Time to the Golden Age of Gaming",
-  description:
-    "Experience the nostalgia of 80s gaming at Throwbacks Arcade. Play classic games, join events, and relive the golden age of arcades.",
+  title: "Throwbacks Arcade — Permanently Closed",
+  description: `${CLOSURE_HEADLINE} Thank you, Culpeper.`,
   icons: {
     icon: [
       {
@@ -39,12 +39,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={cn(
-        "min-h-screen bg-black", // Fallback color
-        "bg-background", // Your theme color
-        "dark:bg-black", // Dark mode explicit
-        inter.className
-      )}>
+      <body
+        className={cn(
+          "min-h-screen bg-black",
+          "bg-background",
+          "dark:bg-black",
+          inter.className,
+        )}
+      >
         <BackgroundDebug />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LocationClosingBanner />
@@ -56,4 +58,3 @@ export default function RootLayout({
     </html>
   )
 }
-

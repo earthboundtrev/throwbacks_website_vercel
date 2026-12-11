@@ -1,69 +1,40 @@
 "use client"
 
-import React from 'react'
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import Link from 'next/link'
+import Image from "next/image"
+import ClosureAnnouncement from "@/app/components/ClosureAnnouncement"
 
 const BackgroundImage = () => (
-  <div className="absolute inset-0 z-0 opacity-40">
+  <div className="absolute inset-0 z-0 opacity-30">
     <div
       className="w-full h-full bg-center bg-cover bg-no-repeat"
       style={{
         backgroundImage: `url("https://pub-ffac2d7c13df4c70bc02719f375f929c.r2.dev/throwbacks_daytime.jpg")`,
-        filter: 'brightness(1.1)',
+        filter: "brightness(0.85)",
       }}
-    ></div>
+    />
   </div>
 )
 
 export default function HeroSection() {
-  const [glitchText, setGlitchText] = useState("Step Back in Time to the Golden Age of Gaming")
-
-  useEffect(() => {
-    const glitchInterval = setInterval(() => {
-      const glitchedText = glitchText
-        .split("")
-        .map((char) => (Math.random() > 0.9 ? String.fromCharCode(Math.floor(Math.random() * 26) + 65) : char))
-        .join("")
-      setGlitchText(glitchedText)
-    }, 100)
-
-    return () => clearInterval(glitchInterval)
-  }, [glitchText])
-
   return (
-    <section className="relative py-20 bg-gradient-to-b from-background to-[#FF6B00]/10 overflow-hidden">
+    <section className="relative py-16 md:py-20 bg-gradient-to-b from-background to-[#FF6B00]/10 overflow-hidden">
       <BackgroundImage />
-      <div className="container relative z-10">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6">
-          Welcome to<br className="md:hidden" /> Throwbacks Arcade
-        </h1>
-        <p className="text-xl mb-8">Step back in time to the golden age of gaming!</p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link href="/how-to-play">
-            <Button 
-              className="text-2xl py-6 px-8 bg-primary hover:bg-primary/80 text-white font-bold rounded-full shadow-lg transform transition hover:scale-105 pixel-corners w-full sm:w-auto"
-              onClick={() => {
-                window.scrollTo(0, 0)
-              }}
-            >
-              How to Play
-            </Button>
-          </Link>
-          <Link href="/menu">
-            <Button 
-              className="text-2xl py-6 px-8 bg-primary hover:bg-primary/80 text-white font-bold rounded-full shadow-lg transform transition hover:scale-105 pixel-corners w-full sm:w-auto"
-              onClick={() => {
-                window.scrollTo(0, 0)
-              }}
-            >
-              View Our Menu
-            </Button>
-          </Link>
+      <div className="container relative z-10 space-y-10">
+        <div className="flex flex-col items-center text-center space-y-4">
+          <Image
+            src="https://pub-ffac2d7c13df4c70bc02719f375f929c.r2.dev/throwbacks_logo_larger.jpg"
+            alt="Throwbacks Arcade"
+            width={320}
+            height={128}
+            className="h-auto w-48 md:w-64"
+            priority
+          />
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl">
+            Thank you, Culpeper — for the quarters, the parties, and every high score.
+          </p>
         </div>
+        <ClosureAnnouncement showHeading />
       </div>
     </section>
   )
 }
-
