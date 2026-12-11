@@ -1,20 +1,28 @@
 "use client"
 
-import { FACEBOOK_POST_EMBED_SRC } from "@/lib/closure-announcement.js"
+type FacebookAnnouncementEmbedProps = {
+  embedSrc: string
+  height: number
+  title?: string
+}
 
-export default function FacebookAnnouncementEmbed() {
+export default function FacebookAnnouncementEmbed({
+  embedSrc,
+  height,
+  title = "Throwbacks Arcade announcement on Facebook",
+}: FacebookAnnouncementEmbedProps) {
   return (
-    <div className="flex justify-center overflow-x-auto">
+    <div className="flex justify-center overflow-x-auto w-full">
       <iframe
-        src={FACEBOOK_POST_EMBED_SRC}
+        src={embedSrc}
         width={500}
-        height={245}
-        style={{ border: "none", overflow: "hidden" }}
+        height={height}
+        style={{ border: "none", overflow: "hidden", maxWidth: "100%" }}
         scrolling="no"
         frameBorder={0}
         allowFullScreen
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        title="Throwbacks Arcade closure announcement on Facebook"
+        title={title}
       />
     </div>
   )
