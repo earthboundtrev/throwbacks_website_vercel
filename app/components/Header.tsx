@@ -19,10 +19,14 @@ const NeonSign = () => (
   </Link>
 )
 
-const NavItem = ({ href, children, onClick }: { 
-  href: string; 
-  children: React.ReactNode;
-  onClick?: () => void;
+const NavItem = ({
+  href,
+  children,
+  onClick,
+}: {
+  href: string
+  children: React.ReactNode
+  onClick?: () => void
 }) => (
   <Link href={href} className="text-lg hover:text-primary transition-colors" onClick={onClick}>
     {children}
@@ -33,7 +37,6 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
 
-  // Close menu when pathname changes (i.e., when navigation occurs)
   useEffect(() => {
     setIsMenuOpen(false)
   }, [pathname])
@@ -44,31 +47,25 @@ export default function Header() {
         <NeonSign />
         <nav className="hidden md:flex space-x-6">
           <NavItem href="/">Home</NavItem>
-          <NavItem href="/how-to-play">How to Play</NavItem>
-          <NavItem href="/games">Games</NavItem>
-          <NavItem href="/menu">Menu</NavItem>
-          <NavItem href="/party">Parties</NavItem>
-          <NavItem href="/events">Events</NavItem>
+          <NavItem href="/events">Announcement</NavItem>
           <NavItem href="/about">About</NavItem>
-          {/* <NavItem href="/contact">Contact</NavItem> */}
         </nav>
-        <Button variant="outline" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+        <Button
+          variant="outline"
+          size="icon"
+          className="md:hidden"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
           <Menu className="h-6 w-6" />
         </Button>
       </div>
       {isMenuOpen && (
         <nav className="md:hidden mt-4 flex flex-col space-y-4">
           <NavItem href="/">Home</NavItem>
-          <NavItem href="/how-to-play">How to Play</NavItem>
-          <NavItem href="/games">Games</NavItem>
-          <NavItem href="/menu">Menu</NavItem>
-          <NavItem href="/party">Parties</NavItem>
-          <NavItem href="/events">Events</NavItem>
+          <NavItem href="/events">Announcement</NavItem>
           <NavItem href="/about">About</NavItem>
-          {/* <NavItem href="/contact">Contact</NavItem> */}
         </nav>
       )}
     </header>
   )
 }
-
