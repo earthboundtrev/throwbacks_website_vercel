@@ -1,4 +1,3 @@
-import Link from "next/link"
 import {
   CLOSURE_CTA,
   CLOSURE_HEADLINE,
@@ -38,40 +37,6 @@ export default function ClosureAnnouncement({
           </div>
         ))}
       </div>
-      <p className="text-sm text-muted-foreground">
-        Follow{" "}
-        <Link href="/events" className="text-primary hover:underline">
-          our announcement page
-        </Link>{" "}
-        or connect on{" "}
-        <a
-          href="https://www.facebook.com/profile.php?id=61556280427238"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary hover:underline"
-        >
-          Facebook
-        </a>
-        ,{" "}
-        <a
-          href="https://www.instagram.com/throwbacksculpeper/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary hover:underline"
-        >
-          Instagram
-        </a>
-        , and{" "}
-        <a
-          href="https://www.tiktok.com/@throwbacks_arcade"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary hover:underline"
-        >
-          TikTok
-        </a>{" "}
-        for updates.
-      </p>
     </section>
   )
 }
